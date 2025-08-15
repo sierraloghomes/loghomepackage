@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log & Timber Package Contents - Sierra Log & Timber</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- 
+        Font Selection based on Brand Guidelines:
+        - Display Typeface (Balneario Script): Using 'Lobster' as a web-safe alternative.
+        - Text Typeface (Panel): Using 'Oswald' as a web-safe alternative for a strong, condensed headline font.
+        - Body Typeface (Montserrat): As specified.
+    -->
+    <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Montserrat:wght@400;500;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styles based on the new Brand Guidelines */
+        :root {
+            --dark-gray: #33282D;
+            --soil: #EAD8CD;
+            --warm-red: #A55344;
+            --earth: #92A181;
+            --sunset: #B4702D;
+        }
+
+        /* Custom Color Utility Classes */
+        .bg-dark-gray { background-color: var(--dark-gray); }
+        .bg-soil { background-color: var(--soil); }
+        .bg-warm-red { background-color: var(--warm-red); }
+        .bg-earth { background-color: var(--earth); }
+        .bg-sunset { background-color: var(--sunset); }
+        
+        .text-dark-gray { color: var(--dark-gray); }
+        .text-soil { color: var(--soil); }
+        .text-warm-red { color: var(--warm-red); }
+        .text-earth { color: var(--earth); }
+        .text-sunset { color: var(--sunset); }
+        
+        .border-dark-gray { border-color: var(--dark-gray); }
+        .border-sunset { border-color: var(--sunset); }
+
+        .hover\:text-sunset:hover { color: var(--sunset); }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--dark-gray);
+        }
+        /* Display Font: Balneario Script substitute */
+        .font-display {
+            font-family: 'Lobster', cursive;
+            transform: rotate(-2.75deg); /* Skew as per guidelines */
+            display: inline-block;
+        }
+        /* Text/Headline Font: Panel substitute */
+        .font-headline {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+        }
+        
+        .cta-button {
+            transition: all 0.3s ease;
+            box-shadow: 4px 4px 0px var(--dark-gray);
+            border: 2px solid var(--dark-gray);
+        }
+        .cta-button:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px var(--dark-gray);
+        }
+        .postcard-treatment {
+            padding: 1rem;
+            background-color: white;
+            border: 1px solid #ddd;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        .postcard-treatment:hover {
+            transform: scale(1.02) rotate(0.5deg) !important;
+        }
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+        .dropdown-menu {
+            display: none;
+            background-color: var(--soil);
+            border: 2px solid var(--dark-gray);
+        }
+        .exclusive-tag {
+            background-color: var(--warm-red);
+            color: var(--soil);
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            margin-left: 0.5rem;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body class="bg-soil">
+
+    <!-- Header & Navigation -->
+    <header class="bg-soil sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex-shrink-0">
+                    <a href="#" class="font-headline text-4xl text-dark-gray tracking-wider">SIERRA</a>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-6 font-headline text-lg">
+                    <a href="#" class="text-sunset">Log & Timber Homes</a>
+                    <a href="#" class="text-dark-gray hover:text-sunset">The Design Process</a>
+                    <a href="#" class="text-dark-gray hover:text-sunset">Gallery</a>
+                    <div class="relative dropdown">
+                        <a href="#" class="text-dark-gray hover:text-sunset">Outbuildings & Framing</a>
+                        <div class="dropdown-menu absolute left-0 mt-2 w-56 rounded-md shadow-lg py-1 z-20">
+                            <a href="#" class="block px-4 py-2 hover:bg-warm-red hover:text-soil">Barn Packages</a>
+                            <a href="#" class="block px-4 py-2 hover:bg-warm-red hover:text-soil">Shade Structure Packages</a>
+                            <a href="#" class="block px-4 py-2 hover:bg-warm-red hover:text-soil">Conventional Framing</a>
+                        </div>
+                    </div>
+                    <a href="#" class="text-dark-gray hover:text-sunset">Resources</a>
+                    <a href="#" class="text-dark-gray hover:text-sunset">Shop</a>
+                    <a href="#" class="text-dark-gray hover:text-sunset">About</a>
+                </nav>
+                <a href="#" class="hidden md:inline-block bg-warm-red text-white font-headline text-lg py-2 px-6 rounded-md cta-button">Request Info</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="bg-warm-red text-soil py-12 md:py-20">
+            <div class="container mx-auto px-6">
+                <div class="flex flex-wrap items-center -mx-4">
+                    <!-- Left Column: Text Content -->
+                    <div class="w-full lg:w-1/2 px-4 text-center lg:text-left mb-12 lg:mb-0">
+                        <h1 class="text-5xl md:text-8xl mb-6">
+                            <span class="font-display">The Sierra Standard</span>
+                        </h1>
+                        <h2 class="font-headline text-3xl md:text-5xl mb-8">Package Contents.</h2>
+                        <p class="text-lg md:text-xl max-w-xl mx-auto lg:mx-0 mb-10 opacity-90">We believe in transparency and quality. Here is a detailed look at the superior materials and exclusive systems included in our comprehensive package, providing the strongest foundation for your home.</p>
+                        <a href="#package-details" class="bg-sunset text-white font-headline text-xl py-4 px-10 rounded-lg cta-button">See the Details</a>
+                    </div>
+                    <!-- Right Column: Image -->
+                    <div class="w-full lg:w-1/2 px-4 flex justify-center">
+                        <div class="postcard-treatment" style="transform: rotate(2deg);">
+                            <img src="https://placehold.co/600x750/A55344/FFFFFF?text=Package+Components" alt="An organized stack of pre-cut and labeled logs ready for shipping" class="w-full h-auto object-cover">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Package Details Section -->
+        <section id="package-details" class="py-16 md:py-24 bg-soil">
+            <div class="container mx-auto px-6">
+                <div class="max-w-4xl mx-auto">
+                    <div class="text-center mb-16">
+                        <h2 class="font-headline text-4xl md:text-5xl text-dark-gray mb-6">The Complete Log & Timber Shell Package</h2>
+                        <p class="text-lg text-dark-gray opacity-80">Our standard package includes the complete structural shell of your home, crafted with unmatched quality and innovative systems.</p>
+                    </div>
+
+                    <!-- Log & Timber Walls -->
+                    <div class="bg-white p-8 rounded-lg shadow-lg border-2 border-dark-gray/10 mb-8">
+                        <h3 class="font-headline text-3xl mb-4">Log & Timber Walls*</h3>
+                        <p class="mb-4 opacity-80">The structural heart of your home, manufactured from hand-finished Incense Cedar.</p>
+                        <ul class="list-disc list-inside space-y-3">
+                             <li><strong class="font-bold">Areas of Use:</strong> Wall logs are used in walls, gables and dormers.</li>
+                            <li>
+                                <strong class="font-bold">Profiles & Sizes:</strong>
+                                <ul class="list-['-_'] list-inside ml-4 opacity-80">
+                                    <li>Timber (T) & D-Log (D): 4x8-T, 6x8-T/D, 6x10-T, 7x10-T/D, 8x8-T/D, 8x10-T/D</li>
+                                    <li>Round: 8", 9", 10", 12", 13" diameters (Available as Coped or Single Tongue & Groove)</li>
+                                </ul>
+                            </li>
+                            <li>
+                                <strong class="font-bold">Corner Notching:</strong>
+                                <ul class="list-['-_'] list-inside ml-4 opacity-80">
+                                    <li>Saddle Notch (for Round Logs)</li>
+                                    <li>Dovetail (for Timber & D-Logs)</li>
+                                    <li>Posted (for any profile)</li>
+                                </ul>
+                            </li>
+                            <li><strong class="font-bold">Log or Timber Surface Finish:</strong> All material is hand-peeled or hand-hewn as a standard. <span class="exclusive-tag">Sierra Exclusive</span></li>
+                            <li><strong class="font-bold">Log or Timber Cutting:</strong> Our proprietary "Sierra Smart Cut" system panels, labels, and cuts logs for faster, more efficient building with less waste. <span class="exclusive-tag">Sierra Exclusive</span></li>
+                            <li><strong class="font-bold">Log & Timber Sidings:</strong> We produce matching interior and exterior siding for all of our log and timber profiles. For walls that are not log or timber (framed), matching siding creates the identical look. Siding can be used on interior walls, garages, breezeways, dormers, gables, etc. We also produce many other siding profiles that are not log or timber related: board & batten, lap, "v" groove, etc.</li>
+                            <li><strong class="font-bold">Structural Log or Timber Grading:</strong> Sierra has been a long time grading subscriber of "Timber Products" grading inspection service. The log or timber wall & post components are graded to a "wall Log 40 grade" (known as #2 grade). Typically, the header, beam, girder and/or ridge components are graded to "Premium grade" (known as #1 grade) (actual engineering will control what the grade will be of all log or timber components). The log or timber components are either grade stamped or a grade certificate can be produced.</li>
+                            <li><strong class="font-bold">Log or Timber Moisture Content & Settling:</strong> The log profile is produced from green log or timber blanks. The Incense Cedar air dries quickly while in production and completely in the building. Due to Incense Cedar being known as the "most stable softwood species", the shape does not change much during drying, which yields a very low settling experience. The standard we use is allowing for a planned shrinkage of ¾” to 1” per 9’ of wall height.</li>
+                        </ul>
+                        <p class="text-sm italic opacity-70 mt-6">*(The actual components included in the log or timber home package are governed by the completed architectural/structural set of plans and the agreement between Sierra and the customer of what is to be included in the log or timber home package)</p>
+                    </div>
+
+                    <!-- Fastening Systems -->
+                    <div class="bg-white p-8 rounded-lg shadow-lg border-2 border-dark-gray/10 mb-8">
+                        <h3 class="font-headline text-3xl mb-4">Fastening Systems*</h3>
+                        <p class="mb-4 opacity-80">We provide a complete and industry leading engineered system of fasteners, chosen for performance, longevity and state engineering compliency.</p>
+                        <ul class="list-disc list-inside space-y-2">
+                            <li><strong class="font-bold">Wall Fasteners:</strong> Simpson Strong-Tie SDW series structural screws. <span class="exclusive-tag">Sierra Exclusive Engineering</span></li>
+                            <li><strong class="font-bold">Sheer Pins:</strong> Hardwood dowels for sheer engineering and weatherproofing a butt joint. <span class="exclusive-tag">Sierra Exclusive Engineering</span></li>
+                            <li><strong class="font-bold">Specialty Fasteners:</strong> A full range of structural fasteners for headers, beams, fascia, and trim from trusted brands like Simpson, Screw Products, and Spax.</li>
+                        </ul>
+                        <p class="text-sm italic opacity-70 mt-6">*(The actual components included in the log or timber home package are governed by the completed architectural/structural set of plans and the agreement between Sierra and the customer of what is to be included in the log or timber home package)</p>
+                    </div>
+
+                    <!-- Sealing & Flashing Systems -->
+                    <div class="bg-white p-8 rounded-lg shadow-lg border-2 border-dark-gray/10 mb-8">
+                        <h3 class="font-headline text-3xl mb-4">Sealing & Flashing Systems*</h3>
+                        <p class="mb-4 opacity-80">A complete, weatherproofing system is critical. We provide premium products and industry leading proprietary systems to protect your home from the elements.</p>
+                        <ul class="list-disc list-inside space-y-2">
+                            <li><strong class="font-bold">Gasket:</strong> Closed-cell adhesive gasket for a tight seal between log courses.</li>
+                            <li><strong class="font-bold">Caulking:</strong> Sashco Log Builder or DAP Extreme Stretch for assembly, plus Sashco Lexel or DAP Ultra Clear for windows and flashing.</li>
+                            <li><strong class="font-bold">Expandable Foam:</strong> DAP 812 polyurethane foam for sealing between the logs and around doors & windows.</li>
+                            <li><strong class="font-bold">Wall Pan:</strong> Our proprietary wall pan system creates a superior water barrier at the base of your walls. <span class="exclusive-tag">Sierra Exclusive</span></li>
+                            <li><strong class="font-bold">Wall Log Opening Lining:</strong> Henry ZERO flashing to cover all (4) sides of the opening preventing any water from getting behind the window or door flashing. <span class="exclusive-tag">Sierra Exclusive</span></li>
+                            <li><strong class="font-bold">Flashing Tape:</strong> Henry "ZERO" flashing tape for doors & windows.</li>
+                            <li><strong class="font-bold">Post Linings - Composite Flashing:</strong> Our unique trowelable membrane and flashing tape system for protecting the flat surface of a post to wall log connection (installed at sierra yard). <span class="exclusive-tag">Sierra Exclusive</span></li>
+                        </ul>
+                        <p class="text-sm italic opacity-70 mt-6">*(The actual components included in the log or timber home package are governed by the completed architectural/structural set of plans and the agreement between Sierra and the customer of what is to be included in the log or timber home package)</p>
+                    </div>
+                    
+                    <!-- Structural Components -->
+                    <div class="bg-white p-8 rounded-lg shadow-lg border-2 border-dark-gray/10 mb-8">
+                        <h3 class="font-headline text-3xl mb-4">Structural Components*</h3>
+                        <p class="mb-4 opacity-80">Our standard package includes all the log and timber components needed to frame the complete shell of your home, from the deck to the roof.</p>
+                        <div class="grid md:grid-cols-2 gap-x-8 gap-y-4">
+                            <div>
+                                <h4 class="font-headline text-xl text-warm-red">Roof System</h4>
+                                <p class="opacity-80">Includes log or timber ridge beams, posts, exterior trusses, fascia, and soffit material for a complete structural roof.</p>
+                            </div>
+                            <div>
+                                <h4 class="font-headline text-xl text-warm-red">Loft System</h4>
+                                <p class="opacity-80">Heavy-duty log or timber girders provide the main support for a strong and beautiful second-floor structure.</p>
+                            </div>
+                            <div>
+                                <h4 class="font-headline text-xl text-warm-red">Deck & Porch Framework</h4>
+                                <p class="opacity-80">All necessary log or timber headers, posts, and perimeter girders to frame your outdoor living spaces.</p>
+                            </div>
+                             <div>
+                                <h4 class="font-headline text-xl text-warm-red">Stairs & Railing</h4>
+                                <p class="opacity-80">Complete log or timber stair systems and railings for both interior (lofts) and exterior (decks, stairs) applications.</p>
+                            </div>
+                            <div>
+                                <h4 class="font-headline text-xl text-warm-red">Window & Door Openings</h4>
+                                <p class="opacity-80">Includes all necessary bucking, fasteners, and exterior trim to properly frame and finish every opening.</p>
+                            </div>
+                        </div>
+                        <p class="text-sm italic opacity-70 mt-6">*(The actual components included in the log or timber home package are governed by the completed architectural/structural set of plans and the agreement between Sierra and the customer of what is to be included in the log or timber home package)</p>
+                    </div>
+                    
+                    <!-- REVISED Optional Additions -->
+                    <div class="bg-white p-8 rounded-lg shadow-lg border-2 border-dark-gray/10 mb-8">
+                        <h3 class="font-headline text-3xl mb-4">Optional Additions*</h3>
+                        <p class="mb-4 opacity-80">To further streamline your project, we can supply any of the following materials and products upon request.</p>
+                        <ul class="list-disc list-inside space-y-3 text-left">
+                            <li><strong class="font-bold">Conventional Framing Materials:</strong> We can create either an add-on framing package to the log or timber home package or a stand alone framing package for a conventional home design build. Packages could include the following materials categories: framing for floors, roofs, walls & decks, trusses, beams, siding, exterior and interior trim.</li>
+                            <li><strong class="font-bold">Windows & Doors:</strong> We are a proud and long standing dealer for Pella Windows nationwide. We sell the line at 10% over cost of which is great value to our customers. This can be added to your log or timber home package or purchased for a conventional home build.</li>
+                            <li><strong class="font-bold">Stains, Caulks & Chinking:</strong> We are a proud and long time dealer for both Sashco and Permachink log & timber home products offering a full selection of the preservation and sealing products needed to finish your home.</li>
+                        </ul>
+                        <p class="text-sm italic opacity-70 mt-6">*(The actual components included in the log or timber home package are governed by the completed architectural/structural set of plans and the agreement between Sierra and the customer of what is to be included in the log or timber home package)</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-16 md:py-24 bg-dark-gray text-soil">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-4xl md:text-6xl mb-4"><span class="font-display">Ready to Begin?</span></h2>
+                <h3 class="font-headline text-3xl md:text-4xl text-soil opacity-90 mb-8">Let's Design Your Legacy.</h3>
+                <p class="max-w-3xl mx-auto opacity-80 mb-10">Now that you understand the quality inside our packages, the next step is to find a design that fits your vision. Explore our floor plans or schedule a consultation to start your custom design journey.</p>
+                <a href="#" class="bg-sunset text-white font-headline text-xl py-4 px-10 rounded-lg cta-button">Explore Floor Plans</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark-gray text-soil border-t-8 border-sunset">
+        <div class="container mx-auto px-6 py-12 text-center">
+             <div class="flex justify-center space-x-6 mb-6">
+                 <a href="#" class="hover:text-white"><svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd" /></svg></a>
+                <a href="#" class="hover:text-white"><svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.048-1.067-.06-1.407-.06-4.123v-.08c0-2.643.012-2.987.06-4.043.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 016.345 2.525c.636-.247 1.363-.416 2.427-.465C9.793 2.013 10.133 2 12.775 2h.08zM12 0C9.37 0 9.028.012 7.96.06 6.884.109 6.104.305 5.42.554a6.902 6.902 0 00-2.583 1.604A6.902 6.902 0 001.23 4.74c-.248.676-.444 1.455-.494 2.53C.687 8.35.675 8.69.675 11.33v.16c0 2.643.012 2.987.06 4.043.049 1.064.218 1.791.465 2.427a6.902 6.902 0 001.604 2.583 6.902 6.902 0 002.583 1.604c.676.248 1.455.444 2.53.494 1.067.048 1.407.06 4.123.06h.08c2.643 0 2.987-.012 4.043-.06 1.064-.049 1.791-.218 2.427-.465a6.902 6.902 0 002.583-1.604 6.902 6.902 0 001.604-2.583c.248-.676.444-1.455.494-2.53.048-1.067.06-1.407.06-4.123v-.16c0-2.643-.012-2.987-.06-4.043-.049-1.064-.218-1.791-.465-2.427a6.902 6.902 0 00-1.604-2.583A6.902 6.902 0 0018.83.554c-.676-.248-1.455-.444-2.53-.494C15.21.012 14.87 0 12.23 0H12zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.88 1.44 1.44 0 000-2.88z" clip-rule="evenodd" /></svg></a>
+            </div>
+            <p class="font-headline text-xl mb-2">Sierra Log & Timber</p>
+            <p class="opacity-70">530.899.0680 | 3650 Morrow Lane, Chico, CA 95928</p>
+            <div class="mt-8 border-t border-gray-700 pt-6 text-center opacity-50 text-sm">
+                <p>&copy; 2025 Sierra Log & Timber. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
